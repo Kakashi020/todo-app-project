@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmBtn = document.getElementById('confirm-modal-confirm-btn');
     const cancelConfirmBtn = document.getElementById('confirm-modal-cancel-btn');
 
-    const API_BASE_URL = 'http://localhost:5000/api/tasks';
+    const API_BASE_URL = 'https://todo-app-project-gbfi.onrender.com/api/tasks';
     let taskToDeleteId = null;
     let activeTimers = []; // Holds all active countdown timers
 
@@ -320,4 +320,5 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateCountdownTimers, 1000); // Updates the countdowns
 
     fetchTasks(); // Initial fetch on page load
+
 });
