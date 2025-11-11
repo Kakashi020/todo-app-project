@@ -1,0 +1,159 @@
+/* public/style.css */
+:root {
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --background-color: #f4f7f6;
+    --container-bg: #ffffff;
+    --text-color: #343a40;
+    --subtle-text: #6c757d;
+    --border-color: #dee2e6;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --priority-high: #ff4d4f;
+    --priority-medium: #ffa940;
+    --priority-low: #73d13d;
+    --font-family: 'Poppins', sans-serif;
+    --shadow-color: rgba(0, 0, 0, 0.15);
+    --task-bg: #fdfdff;
+}
+
+body.dark-theme {
+    --background-color: #63038f;
+    --container-bg: #fdfdfd;
+    --text-color: #0e0d0d;
+    --subtle-text: #070505;
+    --border-color: #444;
+    --shadow-color: rgba(255, 255, 255, 0.1);
+    --task-bg: #f3e9e9;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow-y: auto;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 700px;
+    background: var(--container-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    padding: 35px;
+    margin-top: 5vh;
+    transition: background-color 0.3s;
+}
+
+.app-header h1 { margin: 0; font-size: 32px; color: var(--text-color); }
+.header-controls { display: flex; justify-content: space-between; align-items: center; margin: 5px 0 25px; }
+#date-time-container { font-size: 14px; color: var(--subtle-text); }
+
+/* Theme Switch */
+.theme-switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--primary-color); }
+input:checked + .slider:before { transform: translateX(22px); }
+
+/* Form */
+#add-task-form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+#task-input { flex-grow: 1; min-width: 200px; }
+#add-task-form input, #add-task-form select, #add-task-form button {
+    border: 2px solid var(--border-color); background-color: transparent; color: var(--text-color);
+    border-radius: 8px; padding: 12px 15px; font-size: 16px; font-family: var(--font-family); transition: all 0.2s;
+}
+#add-task-form input[type="color"] {
+    min-width: 40px;
+    padding: 5px; /* Adjust padding for color input */
+    height: 48px; /* Match height of other inputs */
+}
+#add-task-form input:focus, #add-task-form select:focus { outline: none; border-color: var(--primary-color); }
+#add-task-form button { background-color: var(--primary-color); color: white; font-weight: 500; border: none; cursor: pointer; }
+#add-task-form button:hover { background-color: #5a0eae; transform: scale(1.05); }
+
+/* Controls */
+.controls-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+.filter-group button { background: none; border: 1px solid var(--border-color); color: var(--subtle-text); padding: 8px 15px; border-radius: 20px; cursor: pointer; transition: all 0.3s; }
+.filter-group button.active { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+.sort-group { display: flex; align-items: center; gap: 8px; color: var(--subtle-text); }
+#sort-select { background: none; border: 1px solid var(--border-color); color: var(--text-color); border-radius: 8px; padding: 5px; }
+
+/* Task List */
+#task-list { list-style: none; padding: 0; margin: 0; }
+.task-item {
+    display: flex; align-items: center; padding: 15px; background-color: var(--task-bg);
+    border: 1px solid var(--border-color); border-left-width: 5px;
+    border-left-color: var(--task-category-color, var(--border-color));
+    border-radius: 8px; margin-bottom: 10px; transition: all 0.3s ease;
+}
+.task-item:hover {
+    box-shadow: 0 4px 10px var(--shadow-color);
+    border-color: var(--task-category-color, var(--primary-color));
+}
+
+.task-content { flex-grow: 1; margin-left: 15px; }
+.task-header { display: flex; align-items: center; justify-content: space-between; }
+.task-title { font-weight: 500; }
+.task-category {
+    background-color: var(--task-category-color, var(--border-color));
+    color: #ffffff;
+    font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 500;
+}
+.task-due-date { font-size: 12px; color: var(--subtle-text); margin-top: 4px; }
+.task-item.completed .task-title { text-decoration: line-through; color: var(--subtle-text); }
+
+/* Overdue Task Styles */
+.task-item.overdue {
+    background-color: var(--task-bg);
+    opacity: 0.7; /* Fade the task out */
+}
+.task-item.overdue .task-title {
+    text-decoration: line-through;
+    color: var(--danger-color);
+}
+.task-item.overdue .task-due-date {
+    color: var(--danger-color);
+    font-weight: 500;
+}
+.task-item.overdue .complete-checkbox {
+    pointer-events: none;
+    accent-color: var(--subtle-text);
+}
+
+.task-actions { display: flex; align-items: center; gap: 10px; margin-left: 10px; }
+.action-btn { background: none; border: none; cursor: pointer; color: var(--subtle-text); font-size: 18px; padding: 5px; transition: all 0.2s; }
+.action-btn:hover { transform: scale(1.2); }
+.edit-btn:hover { color: var(--primary-color); }
+.delete-btn:hover { color: var(--danger-color); }
+.complete-checkbox { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary-color); }
+
+/* Modal Styles */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: var(--container-bg); padding: 30px; border-radius: 12px; width: 90%; max-width: 500px; }
+#edit-task-form label, #confirm-modal-title, #confirm-modal-text { display: block; margin-top: 15px; margin-bottom: 5px; font-weight: 500; }
+#edit-task-form input, #edit-task-form select {
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);
+    box-sizing: border-box; background-color: var(--background-color); color: var(--text-color);
+}
+.form-row { display: flex; gap: 15px; align-items: flex-end; }
+.form-group { flex-grow: 1; }
+#edit-task-form input[type="color"] { width: 100%; height: 45px; }
+
+.modal-actions { margin-top: 25px; display: flex; justify-content: flex-end; gap: 10px; }
+.modal-actions button { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 500; cursor: pointer; }
+.modal-actions button[type="submit"] { background-color: var(--primary-color); color: white; }
+#cancel-edit, #confirm-modal-cancel-btn { background-color: var(--border-color); color: var(--text-color); }
+.modal-actions .danger { background-color: var(--danger-color); color: white; }
+
+/* States */
+.hidden { display: none; }
+#empty-state { text-align: center; padding: 40px 20px; color: var(--subtle-text); }

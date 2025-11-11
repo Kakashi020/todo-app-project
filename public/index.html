@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro To-Do App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <header class="app-header">
+        <h1>What's Up for Today? ✨</h1>
+        <div class="header-controls">
+            <div id="date-time-container"></div>
+            <label class="theme-switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+    <main class="app-main">
+        <form id="add-task-form">
+            <input type="text" id="task-input" placeholder="e.g., Finish project report" required autocomplete="off">
+            <input type="text" id="category-input" placeholder="Category (e.g., Work)">
+            <input type="color" id="category-color-input" value="#6c757d" title="Set category color">
+            <input type="date" id="due-date-input">
+            <select id="priority-input">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+            <button type="submit"><i class="fas fa-plus"></i> Add</button>
+        </form>
+
+        <div class="controls-container">
+            <div id="filter-buttons" class="filter-group">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <div class="sort-group">
+                <label for="sort-select"><i class="fas fa-sort-amount-down"></i> Sort by:</label>
+                <select id="sort-select">
+                    <option value="createdAt">Newest</option>
+                    <option value="dueDate">Due Date</option>
+                    <option value="priority">Priority</option>
+                </select>
+            </div>
+        </div>
+
+        <section class="task-list-container">
+            <ul id="task-list"></ul>
+            <div id="empty-state" class="hidden"><p>No tasks found. Add one above!</p></div>
+        </section>
+    </main>
+</div>
+
+<div id="edit-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <h2>Edit Task</h2>
+        <form id="edit-task-form">
+            <input type="hidden" id="edit-task-id">
+
+            <label for="edit-task-title">Title</label>
+            <input type="text" id="edit-task-title" required>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="edit-category">Category</label>
+                    <input type="text" id="edit-category">
+                </div>
+                <div class="form-group">
+                    <label for="edit-category-color">Color</label>
+                    <input type="color" id="edit-category-color">
+                </div>
+            </div>
+
+            <label for="edit-due-date">Due Date</label>
+            <input type="date" id="edit-due-date">
+
+            <label for="edit-priority">Priority</label>
+            <select id="edit-priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+            <div class="modal-actions">
+                <button type="submit">Save Changes</button>
+                <button type="button" id="cancel-edit">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <h2 id="confirm-modal-title">Are you sure?</h2>
+        <p id="confirm-modal-text">Do you really want to delete this task? This process cannot be undone.</p>
+        <div class="modal-actions">
+            <button id="confirm-modal-cancel-btn">Cancel</button>
+            <button id="confirm-modal-confirm-btn" class="danger">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
